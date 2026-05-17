@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Overclocking // JEE Holiday Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-base: #08080c;
+            --bg-surface: rgba(18, 18, 24, 0.65);
+            --bg-card: rgba(26, 26, 36, 0.45);
+            --border-glow: rgba(255, 255, 255, 0.08);
+            
+            --phy-glow: #00f2fe;
+            --phy-bg: rgba(0, 242, 254, 0.06);
+            --chem-glow: #00eff6;
+            --chem-glow-alt: #4facfe;
+            --chem-gradient: linear-gradient(135deg, #00eff6, #4facfe);
+            --chem-bg: rgba(0, 239, 246, 0.06);
+            --math-glow: #ff007f;
+            --math-bg: rgba(255, 0, 127, 0.06);
+            
+            --accent-primary: #7000ff;
+            --accent-glow: rgba(112, 0, 255, 0.4);
+            --text-main: #f3f4f6;
+            --text-muted: #8a8d98;
+            
+            --font-sans: 'Plus Jakarta Sans', sans-serif;
+            --font-mono: 'Space Grotesk', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            cursor: default;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(112, 0, 255, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(0, 242, 254, 0.1) 0%, transparent 40%);
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-base);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* --- LANDING HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            padding: 2rem;
+            text-align: center;
+            z-index: 10;
+        }
+
+        .hero-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 40px 40px;
+            mask-image: radial-gradient(circle at 50% 50%, black 40%, transparent 80%);
+            -webkit-mask-image: radial-gradient(circle at 50% 50%, black 40%, transparent 80%);
+            z-index: -1;
+            animation: gridPulse 8s ease-in-out infinite alternate;
+        }
+
+        .brand-badge {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            padding: 6px 16px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-glow);
+            border-radius: 100px;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            backdrop-filter: blur(5px);
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .hero-title-container {
+            position: relative;
+            margin-bottom: 1rem;
+        }
+
+        .hero-title {
+            font-family: var(--font-sans);
+            font-size: 5.5rem;
+            font-weight: 800;
+            letter-spacing: -2px;
+            line-height: 1.05;
+            background: linear-gradient(180deg, #ffffff 30%, #a3a3a3 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: scaleUp 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .hero-title span {
+            display: block;
+            font-size: 6rem;
+            background: linear-gradient(90deg, var(--phy-glow), var(--accent-primary), var(--math-glow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 40px rgba(112, 0, 255, 0.2);
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 3rem;
+            font-weight: 400;
+            line-height: 1.6;
+            animation: fadeInUp 1s ease-out 0.3s backwards;
+        }
+
+        .cta-btn {
+            background: #ffffff;
+            color: #000000;
+            font-family: var(--font-sans);
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 16px 40px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.1);
+            animation: fadeInUp 1s ease-out 0.5s backwards;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(112, 0, 255, 0.3), 0 0 0 4px rgba(255, 255, 255, 0.1);
+            background: #ffffff;
+        }
+
+        .cta-btn svg {
+            transition: transform 0.3s ease;
+            fill: currentColor;
+        }
+
+        .cta-btn:hover svg {
+            transform: translateX(4px);
+        }
+
+        /* --- DASHBOARD / MAIN INTERFACE --- */
+        .dashboard {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 6rem 2rem;
+            display: none; /* Controlled via JS switching */
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+
+        .dashboard.active {
+            display: block;
+            opacity: 1;
+        }
+
+        /* Global Status Panel */
+        .status-panel {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-glow);
+            border-radius: 24px;
+            padding: 2.5rem;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 4rem;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .status-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+        }
+
+        .panel-main-info h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .panel-main-info p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .stat-widget {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: 16px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        .stat-widget .label {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-widget .value {
+            font-size: 2.2rem;
+            font-weight: 700;
+            font-family: var(--font-mono);
+        }
+
+        .stat-widget.progress-widget {
+            border-left: 4px solid var(--accent-primary);
+        }
+        .stat-widget.days-widget {
+            border-left: 4px solid var(--phy-glow);
+        }
+        .stat-widget.chapters-widget {
+            border-left: 4px solid var(--math-glow);
+        }
+
+        /* --- THE MATRIX / ARCHITECTURE GRID --- */
+        .architecture-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: var(--font-mono);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .architecture-title::after {
+            content: '';
+            flex-grow: 1;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .sets-container {
+            display: flex;
+            flex-direction: column;
+            gap: 4rem;
+        }
+
+        .set-block {
+            background: rgba(10, 10, 14, 0.4);
+            border-radius: 28px;
+            padding: 2.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            position: relative;
+        }
+
+        .set-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .set-title-group {
+            display: flex;
+            align-items: baseline;
+            gap: 1rem;
+        }
+
+        .set-badge {
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #000;
+            background: #fff;
+            padding: 4px 12px;
+            border-radius: 6px;
+        }
+
+        .set-duration {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Subjects Sub-Grid */
+        .subjects-overview {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .subject-pill {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glow);
+            border-radius: 16px;
+            padding: 1.25rem 1.75rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: transform 0.3s ease;
+        }
+
+        .subject-pill:hover {
+            transform: translateY(-2px);
+        }
+
+        .subject-pill .indicator {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .subject-pill.physics .indicator { background: var(--phy-glow); box-shadow: 0 0 12px var(--phy-glow); }
+        .subject-pill.chemistry .indicator { background: var(--chem-glow); box-shadow: 0 0 12px var(--chem-glow); }
+        .subject-pill.math .indicator { background: var(--math-glow); box-shadow: 0 0 12px var(--math-glow); }
+
+        .subject-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .subject-details .sub-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .subject-details .sub-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-top: 2px;
+        }
+
+        /* --- THE TIMELINE ENGINE (3 DAYS PER SET) --- */
+        .timeline-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .day-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-glow);
+            border-radius: 20px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+        }
+
+        .day-card:hover {
+            border-color: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            transform: translateY(-4px);
+        }
+
+        .day-card.completed {
+            border-color: rgba(0, 242, 254, 0.2);
+            background: linear-gradient(180deg, var(--bg-surface), rgba(0, 242, 254, 0.02));
+        }
+
+        .day-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .day-number {
+            font-family: var(--font-mono);
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .day-status {
+            font-size: 0.75rem;
+            font-family: var(--font-mono);
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 100px;
+            background: rgba(255,255,255,0.04);
+            color: var(--text-muted);
+        }
+
+        .day-card.completed .day-status {
+            background: rgba(0, 242, 254, 0.1);
+            color: var(--phy-glow);
+        }
+
+        /* Tasks Structure inside Day */
+        .day-tasks {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            flex-grow: 1;
+        }
+
+        .task-item {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 12px;
+            padding: 1rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .task-item:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(255, 255, 255, 0.08);
+        }
+
+        /* Checkbox Override Architecture */
+        .checkbox-container {
+            position: relative;
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .task-checkbox {
+            position: absolute;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        .custom-checkmark {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            border-radius: 6px;
+            background: transparent;
+            transition: all 0.2s ease;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .task-checkbox:checked ~ .custom-checkmark {
+            background: var(--accent-primary);
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        .custom-checkmark::after {
+            content: '';
+            width: 5px;
+            height: 10px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+            opacity: 0;
+            transition: opacity 0.1s ease;
+            margin-bottom: 2px;
+        }
+
+        .task-checkbox:checked ~ .custom-checkmark::after {
+            opacity: 1;
+        }
+
+        .task-text-group {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .task-title {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-main);
+            transition: color 0.2s ease;
+        }
+
+        .task-checkbox:checked ~ .task-text-group .task-title {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        /* Dynamic coloring based on system nodes */
+        .task-item.physics-task { border-left: 3px solid var(--phy-glow); }
+        .task-item.chemistry-task { border-left: 3px solid var(--chem-glow-alt); }
+        .task-item.math-task { border-left: 3px solid var(--math-glow); }
+
+        .task-tag {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+        .physics-task .task-tag { color: var(--phy-glow); }
+        .chemistry-task .task-tag { color: var(--chem-glow-alt); }
+        .math-task .task-tag { color: var(--math-glow); }
+
+        /* Buffer / Final System Clean phase */
+        .buffer-phase {
+            margin-top: 4rem;
+            background: linear-gradient(135deg, rgba(112, 0, 255, 0.05), rgba(0, 242, 254, 0.05));
+            border: 1px solid rgba(112, 0, 255, 0.15);
+        }
+
+        /* --- ANIMATIONS ENGINE --- */
+        @keyframes gridPulse {
+            0% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes scaleUp {
+            from { opacity: 0; transform: scale(0.96); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Responsive Adaptive Grid rules */
+        @media (max-width: 1200px) {
+            .status-panel { grid-template-columns: 1fr 1fr; }
+            .timeline-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .hero-title { font-size: 3.5rem; }
+            .hero-title span { font-size: 3.8rem; }
+            .status-panel { grid-template-columns: 1fr; }
+            .subjects-overview { grid-template-columns: 1fr; }
+            .timeline-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- --- SECTION 1: SYSTEM LANDING HERO --- -->
+    <section class="hero" id="hero-section">
+        <div class="hero-grid"></div>
+        <div class="brand-badge">Engineered Core v2.6</div>
+        <div class="hero-title-container">
+            <h1 class="hero-title">OVERCLOCKING<span>HOLIDAY PLANNER</span></h1>
+        </div>
+        <p class="hero-subtitle">
+            A high-performance execution architecture designed to crush 12 core JEE chapters across a 14-day absolute hyper-focus matrix.
+        </p>
+        <button class="cta-btn" onclick="initializePlanner()">
+            Initialize Matrix
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1L7 2l5.5 5.5H1v1h11.5L7 14l1 1 7-7-7-7z"/></svg>
+        </button>
+    </section>
+
+    <!-- --- SECTION 2: SYSTEM MANAGEMENT INTERFACE --- -->
+    <main class="dashboard" id="planner-dashboard">
+        <!-- Structural Performance Metric Engine -->
+        <div class="status-panel">
+            <div class="panel-main-info">
+                <h2>System Execution Dashboard</h2>
+                <p>Allocating 14 execution cycles. Progress metrics are tracked in real-time engine cache.</p>
+            </div>
+            <div class="stat-widget progress-widget">
+                <div class="label">Total Completion</div>
+                <div class="value" id="metric-progress">0%</div>
+            </div>
+            <div class="stat-widget days-widget">
+                <div class="label">Cycles Completed</div>
+                <div class="value" id="metric-days">0/14</div>
+            </div>
+            <div class="stat-widget chapters-widget">
+                <div class="label">Tasks Finished</div>
+                <div class="value" id="metric-tasks">0/36</div>
+            </div>
+        </div>
+
+        <div class="sets-container">
+            
+            <!-- SET 1 SEGMENT -->
+            <section class="set-block">
+                <div class="set-header">
+                    <div class="set-title-group">
+                        <span class="set-badge">SET 01</span>
+                        <h3 class="set-duration">Cycles 01 - 03 (Duration: 3 Days)</h3>
+                    </div>
+                </div>
+                <div class="subjects-overview">
+                    <div class="subject-pill physics"><div class="indicator"></div><div class="subject-details"><span class="sub-label">Physics</span><span class="sub-name">Current Electricity</span></div></div>
+                    <div class="subject-pill chemistry"><div class="indicator"></div><div class="subject-details"><span class="sub-label">Chemistry</span><span class="sub-name">Hydrocarbons</span></div></div>
+                    <div class="subject-pill math"><div class="indicator"></div><div class="subject-details"><span class="sub-label">Mathematics</span><span class="sub-name">Conics</span></div></div>
+                </div>
+                <div class="timeline-grid" id="set-1-timeline"></div>
+            </section>
+
+            <!-- SET 2 SEGMENT -->
+            <section class="set-block">
+                <div class="set-header">
+                    <div class="set-title-group">
+                        <span class="set-badge">SET 02</span>
+                        <h3 class="set-duration">Cycles 04 - 06 (Duration: 3 Days)</h3>
+                    </div>
+                </div>
+                <div class="subjects-overview">
+                    <div class="subject-pill physics"><div class="indicator"></div><div class="subject-details"><span class="sub-label">Physics</span><span class="sub-name">Electrostatics</span></div></div>
+                    <div class="subject-pill chemistry"><div class="indicator"></div><div class="subject-details"><span class="sub-label">Chemistry</span><span class="sub-name">Stereoisomerism</span></div></div>
+                    <div class="subject-pill math"><div class="indicator"></div><div class="subject-details"><span class="sub-label">Mathematics</span><span class="sub-name">Probability</span></div></div>
+                </div>
+                <div class="timeline-grid" id="set-2-timeline"></div>
+            </section>
+
+            <!-- SET 3 SEGMENT -->
+            <section class="set-block">
+                <div class="set-header">
+                    <div class="set-title-group">
+                        <span class="set-badge">SET 03</span>
+                        <h3 class="set-duration">Cycles 07 - 09 (Duration: 3 Days)</h3>
+                    </div>
+                </div>
+                <div class="subjects-overview">
+                    <div class="subject-pill physics"><div class="indicator"></div><div class="subject-details"><span class="sub-label">Physics</span><span class="sub-name">Capacitance</span></div></div>
+                    <div class="subject-pill chemistry"><div class="indicator"></div><div class="subject-details"><span class="sub-label">Chemistry</span><span class="sub-name">Haloalkanes</span></div></div>
+                    <div class="subject-pill math"><div class="indicator"></div><div class="subject-details"><span class="sub-label">Mathematics</span><span class="sub-name">Definite Integration</span></div></div>
+                </div>
+                <div class="timeline-grid" id="set-3-timeline"></div>
+            </section>
+
+            <!-- SET 4 SEGMENT -->
+            <section class="set-block">
+                <div class="set-header">
+                    <div class="set-title-group">
+                        <span class="set-badge">SET 04</span>
+                        <h3 class="set-duration">Cycles 10 - 12 (Duration: 3 Days)</h3>
+                    </div>
+                </div>
+                <div class="subjects-overview">
+                    <div class="subject-pill physics"><div class="indicator"></div><div class="subject-details"><span class="sub-label">Physics</span><span class="sub-name">Magnetism</span></div></div>
+                    <div class="subject-pill chemistry"><div class="indicator"></div><div class="subject-details"><span class="sub-label">Chemistry</span><span class="sub-name">Carbonyls</span></div></div>
+                    <div class="subject-pill math"><div class="indicator"></div><div class="subject-details"><span class="sub-label">Mathematics</span><span class="sub-name">Indefinite Integration</span></div></div>
+                </div>
+                <div class="timeline-grid" id="set-4-timeline"></div>
+            </section>
+
+            <!-- SYSTEM BUFFER PHASE (FINAL 2 DAYS) -->
+            <section class="set-block buffer-phase">
+                <div class="set-header">
+                    <div class="set-title-group">
+                        <span class="set-badge" style="background: var(--phy-glow);">BUFFER</span>
+                        <h3 class="set-duration">Cycles 13 - 14 (Duration: 2 Days)</h3>
+                    </div>
+                </div>
+                <div class="timeline-grid" id="buffer-timeline"></div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- --- SECTION 3: SYSTEM LOGIC ENGINE --- -->
+    <script>
+        // Task architecture blueprint database array
+        const planDatabase = {
+            set1: {
+                target: ["set-1-timeline", [1, 2, 3]],
+                phy: "Current Electricity", chem: "Hydrocarbons", math: "Conics",
+                tasks: {
+                    1: [
+                        { sub: "phy", title: "Ohm's Law, Drift Velocity & Basic Circuit Matrix Analysis" },
+                        { sub: "chem", title: "Alkanes synthesis mechanisms, Wurtz & Corey-House Reactions" },
+                        { sub: "math", title: "Parabola: Standard equations, parametric forms & tangents" }
+                    ],
+                    2: [
+                        { sub: "phy", title: "Kirchhoff's Laws, Complex Node Matrix Calculations & Potentiometer" },
+                        { sub: "chem", title: "Alkenes & Alkynes, Markovnikov addition, Ozonolysis paths" },
+                        { sub: "math", title: "Ellipse: Focus-directrix parameters, auxiliary circles & chord properties" }
+                    ],
+                    3: [
+                        { sub: "phy", title: "RC Circuits transient behavior, Thermal properties & full module clean" },
+                        { sub: "chem", title: "Aromatic Hydrocarbons, Benzene EAS mechanism & full task revision" },
+                        { sub: "math", title: "Hyperbola: Conjugate axis equations, Asymptotes & PYQ execution" }
+                    ]
+                }
+            },
+            set2: {
+                target: ["set-2-timeline", [4, 5, 6]],
+                phy: "Electrostatics", chem: "Stereoisomerism", math: "Probability",
+                tasks: {
+                    4: [
+                        { sub: "phy", title: "Coulomb's Law, Electric Field Intensity & Ring/Disc Integrations" },
+                        { sub: "chem", title: "Structural Isomerism & Conformational analysis of Butane/Cyclohexane" },
+                        { sub: "math", title: "Classical, Empirical Probability fundamentals & Set theory integration" }
+                    ],
+                    5: [
+                        { sub: "phy", title: "Gauss Law configurations, Electric Flux evaluation & Shell theorems" },
+                        { sub: "chem", title: "Geometrical Isomerism, E/Z notation & CIP priority sequences" },
+                        { sub: "math", title: "Conditional Probability formulas & Multiplication Theorem structures" }
+                    ],
+                    6: [
+                        { sub: "phy", title: "Electrostatic Potential, Dipoles interaction & Advanced Archive Pyqs" },
+                        { sub: "chem", title: "Optical Isomerism, Chirality matrix, Enantiomers & R/S assignment" },
+                        { sub: "math", title: "Bayes Theorem arrays & Total Probability Theorem calibration" }
+                    ]
+                }
+            },
+            set3: {
+                target: ["set-3-timeline", [7, 8, 9]],
+                phy: "Capacitance", chem: "Haloalkanes", math: "Definite Integration",
+                tasks: {
+                    7: [
+                        { sub: "phy", title: "Capacitor geometry parameters, Parallel plate charge distributions" },
+                        { sub: "chem", title: "Preparation vectors of Alkyl Halides & Free radical halogenation mechanics" },
+                        { sub: "math", title: "Fundamental Theorems of Calculus & Base definite integrals calculations" }
+                    ],
+                    8: [
+                        { sub: "phy", title: "Dielectrics insertion effects, polarization shifts & boundary laws" },
+                        { sub: "chem", title: "Nucleophilic Substitution pathways (SN1 vs SN2 kinetic profiles)" },
+                        { sub: "math", title: "King's Property, Queen's Property & Periodic function transformations" }
+                    ],
+                    9: [
+                        { sub: "phy", title: "Combination grids, Energy optimization metrics & Advanced Modules" },
+                        { sub: "chem", title: "Elimination dynamics (E1 vs E2 pathways), Saytzeff vs Hofmann rules" },
+                        { sub: "math", title: "Definite Integral as a limit of sum structures & Leibniz Integral Rule" }
+                    ]
+                }
+            },
+            set4: {
+                target: ["set-4-timeline", [10, 11, 12]],
+                phy: "Magnetism", chem: "Carbonyls", math: "Indefinite Integration",
+                tasks: {
+                    10: [
+                        { sub: "phy", title: "Biot-Savart Law calculations, Ampere's Circuital Law structures" },
+                        { sub: "chem", title: "Nucleophilic Addition to Carbonyl group, Grignard reagent paths" },
+                        { sub: "math", title: "Standard Integration forms, substitution methodologies" }
+                    ],
+                    11: [
+                        { sub: "phy", title: "Lorentz Force matrix, Cyclotron motion & Wire loop magnetic torque" },
+                        { sub: "chem", title: "Aldol Condensation profiles, Cannizzaro reactions & mechanisms" },
+                        { sub: "math", title: "Integration by Parts mechanics & Partial fraction setups" }
+                    ],
+                    12: [
+                        { sub: "phy", title: "Magnetic Dipole moments, Galvanometer conversions & PYQ arrays" },
+                        { sub: "chem", title: "Oxidative/Reductive tracking (Clemmensen, Wolff-Kishner profiles)" },
+                        { sub: "math", title: "Special trigonometric integrations & Euler substitutions" }
+                    ]
+                }
+            },
+            buffer: {
+                target: ["buffer-timeline", [13, 14]],
+                tasks: {
+                    13: [
+                        { sub: "phy", title: "Grand review: Formula matrix verification of all 4 Physics segments" },
+                        { sub: "chem", title: "Organic Roadmap Synthesis compilation (Hydrocarbons to Carbonyls)" },
+                        { sub: "math", title: "Calculus integration tests & high-level coordinate review" }
+                    ],
+                    14: [
+                        { sub: "phy", title: "Mock execution simulation: Solving target engineering papers" },
+                        { sub: "chem", title: "Error Analysis: Reviewing custom logbook inaccuracies" },
+                        { sub: "math", title: "Final structural stabilization. Calibration protocols complete." }
+                    ]
+                }
+            }
+        };
+
+        // Initialize Engine interface
+        function initializePlanner() {
+            document.getElementById('hero-section').style.display = 'none';
+            const dashboard = document.getElementById('planner-dashboard');
+            dashboard.classList.add('active');
+            
+            // Build out layout from arrays
+            renderTimelineStructure();
+            loadEngineState();
+            calculateMetrics();
+        }
+
+        // Render functions using standard DOM logic safely
+        function renderTimelineStructure() {
+            Object.keys(planDatabase).forEach(setKey => {
+                const currentSet = planDatabase[setKey];
+                const [containerId, dayArray] = currentSet.target;
+                const container = document.getElementById(containerId);
+                container.innerHTML = ''; // System flush
+
+                dayArray.forEach(dayNum => {
+                    const dayCard = document.createElement('div');
+                    dayCard.className = 'day-card';
+                    dayCard.setAttribute('data-day', dayNum);
+                    dayCard.id = `day-card-${dayNum}`;
+
+                    const dayHeader = document.createElement('div');
+                    dayHeader.className = 'day-header';
+                    dayHeader.innerHTML = `
+                        <div class="day-number">CYCLE ${String(dayNum).padStart(2, '0')}</div>
+                        <div class="day-status" id="status-text-${dayNum}">PENDING</div>
+                    `;
+                    dayCard.appendChild(dayHeader);
+
+                    const dayTasksContainer = document.createElement('div');
+                    dayTasksContainer.className = 'day-tasks';
+
+                    // Fetch active day tasks
+                    const tasksList = currentSet.tasks[dayNum];
+                    tasksList.forEach((task, index) => {
+                        const taskUid = `task-${dayNum}-${index}`;
+                        const taskClass = task.sub === 'phy' ? 'physics-task' : (task.sub === 'chem' ? 'chemistry-task' : 'math-task');
+                        
+                        const taskItem = document.createElement('div');
+                        taskItem.className = `task-item ${taskClass}`;
+                        taskItem.onclick = (e) => toggleTaskWrapper(e, taskUid);
+
+                        taskItem.innerHTML = `
+                            <div class="checkbox-container">
+                                <input type="checkbox" id="${taskUid}" class="task-checkbox" data-day="${dayNum}" onchange="evaluateSystemChange()">
+                                <div class="custom-checkmark"></div>
+                            </div>
+                            <div class="task-text-group">
+                                <span class="task-tag">${task.sub || 'System'}</span>
+                                <span class="task-title">${task.title}</span>
+                            </div>
+                        `;
+                        dayTasksContainer.appendChild(taskItem);
+                    });
+
+                    dayCard.appendChild(dayTasksContainer);
+                    container.appendChild(dayCard);
+                });
+            });
+        }
+
+        // Handle structural card ticking on outer layout click
+        function toggleTaskWrapper(e, uid) {
+            if(e.target.tagName === 'INPUT') return;
+            const checkbox = document.getElementById(uid);
+            checkbox.checked = !checkbox.checked;
+            evaluateSystemChange();
+        }
+
+        // State verification & real-time computational updates
+        function evaluateSystemChange() {
+            calculateMetrics();
+            saveEngineState();
+        }
+
+        function calculateMetrics() {
+            const allCheckboxes = document.querySelectorAll('.task-checkbox');
+            const totalTasks = allCheckboxes.length;
+            let completedTasksCount = 0;
+
+            // Tracking configuration storage map for tracking components
+            const daysMap = {};
+            document.querySelectorAll('.day-card').forEach(card => {
+                const dayNum = card.getAttribute('data-day');
+                daysMap[dayNum] = { total: 0, checked: 0 };
+            });
+
+            allCheckboxes.forEach(cb => {
+                const dNum = cb.getAttribute('data-day');
+                daysMap[dNum].total++;
+                if (cb.checked) {
+                    completedTasksCount++;
+                    daysMap[dNum].checked++;
+                }
+            });
+
+            // Evaluate configuration mapping to DOM layout states
+            let completedDaysCount = 0;
+            Object.keys(daysMap).forEach(dayNum => {
+                const card = document.getElementById(`day-card-${dayNum}`);
+                const statusText = document.getElementById(`status-text-${dayNum}`);
+                
+                if (daysMap[dayNum].checked === daysMap[dayNum].total && daysMap[dayNum].total > 0) {
+                    card.classList.add('completed');
+                    statusText.innerText = "OPERATIONAL";
+                    completedDaysCount++;
+                } else {
+                    card.classList.remove('completed');
+                    statusText.innerText = daysMap[dayNum].checked > 0 ? "EXECUTING" : "PENDING";
+                }
+            });
+
+            // Render calculations into interface arrays
+            const completionPercentage = totalTasks > 0 ? Math.round((completedTasksCount / totalTasks) * 100) : 0;
+            
+            document.getElementById('metric-progress').innerText = `${completionPercentage}%`;
+            document.getElementById('metric-days').innerText = `${completedDaysCount}/14`;
+            document.getElementById('metric-tasks').innerText = `${completedTasksCount}/${totalTasks}`;
+        }
+
+        // Storage controllers utilizing native browser database allocations 
+        function saveEngineState() {
+            const stateObject = {};
+            document.querySelectorAll('.task-checkbox').forEach(cb => {
+                stateObject[cb.id] = cb.checked;
+            });
+            localStorage.setItem('overclocking_system_state', JSON.stringify(stateObject));
+        }
+
+        function loadEngineState() {
+            const rawData = localStorage.getItem('overclocking_system_state');
+            if (!rawData) return;
+            try {
+                const stateObject = JSON.parse(rawData);
+                Object.keys(stateObject).forEach(uid => {
+                    const cb = document.getElementById(uid);
+                    if (cb) cb.checked = stateObject[uid];
+                });
+            } catch (e) {
+                console.error("Engine failure parsing tracking logs", e);
+            }
+        }
+    </script>
+</body>
+</html>
