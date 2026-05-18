@@ -714,197 +714,212 @@
     <!-- --- SECTION 3: SYSTEM LOGIC ENGINE --- -->
     <script>
         // Linear 3-Day Chapter Breakdown Database
-        const planDatabase = {
-            set1: {
-                target: ["set-1-timeline", [1, 2, 3]],
-                tasks: {
-                    1: [{ sub: "phy", title: "Day 1: Ohm's Law, Drift Velocity, Kirchhoff's Laws & Basic Circuit Matrix" }],
-                    2: [{ sub: "phy", title: "Day 2: Complex Node Analysis, Potentiometer, Meter Bridge & Instruments" }],
-                    3: [{ sub: "phy", title: "Day 3: RC Circuits Transient Behavior, Thermal Properties & Full Module PYQs" }]
-                }
-            },
-            set2: {
-                target: ["set-2-timeline", [4, 5, 6]],
-                tasks: {
-                    4: [{ sub: "chem", title: "Day 1: Alkanes Synthesis Mechanisms, Wurtz, Corey-House & Free Radical Halogenation" }],
-                    5: [{ sub: "chem", title: "Day 2: Alkenes & Alkynes, Markovnikov/Anti-Markovnikov Addition, Ozonolysis Paths" }],
-                    6: [{ sub: "chem", title: "Day 3: Aromatic Hydrocarbons, Benzene EAS Mechanism & Complete Synthesis Roadmap" }]
-                }
-            },
-            set3: {
-                target: ["set-3-timeline", [7, 8, 9]],
-                tasks: {
-                    7: [{ sub: "math", title: "Day 1: Parabola: Standard equations, parametric forms, tangents & normals" }],
-                    8: [{ sub: "math", title: "Day 2: Ellipse: Focus-directrix parameters, auxiliary circles & chord properties" }],
-                    9: [{ sub: "math", title: "Day 3: Hyperbola: Conjugate axis, Asymptotes & Combined Conic Interaction PYQs" }]
-                }
-            },
-            set4: {
-                target: ["set-4-timeline", [10, 11, 12]],
-                tasks: {
-                    10: [{ sub: "phy", title: "Day 1: Coulomb's Law, Electric Field Intensity & Ring/Disc Integration Derivations" }],
-                    11: [{ sub: "phy", title: "Day 2: Gauss Law Configurations, Electric Flux Evaluation & Conductor Shell Theorems" }],
-                    12: [{ sub: "phy", title: "Day 3: Electrostatic Potential, Dipole Interactions, Shielding & Advanced Archive PYQs" }]
-                }
-            },
-            set5: {
-                target: ["set-5-timeline", [13, 14, 15]],
-                tasks: {
-                    13: [{ sub: "chem", title: "Day 1: Structural Isomerism & Conformational Analysis of Butane and Cyclohexane" }],
-                    14: [{ sub: "chem", title: "Day 2: Geometrical Isomerism, E/Z Notation, CIP Priority Sequences & Properties" }],
-                    15: [{ sub: "chem", title: "Day 3: Optical Isomerism, Chirality Matrix, Enantiomers, R/S Assignment & PYQ Crunch" }]
-                }
-            }
-        };
-
-
-        // Initialize Engine interface
-        function initializePlanner() {
-            document.getElementById('hero-section').style.display = 'none';
-            const dashboard = document.getElementById('planner-dashboard');
-            dashboard.classList.add('active');
-            
-            // Build out layout from arrays
-            renderTimelineStructure();
-            loadEngineState();
-            calculateMetrics();
+       // Linear 3-Day Chapter Breakdown Database
+const planDatabase = {
+    set1: {
+        target: ["set-1-timeline", [1, 2, 3]],
+        tasks: {
+            1: [{ sub: "phy", title: "Day 1: Ohm's Law, Drift Velocity, Kirchhoff's Laws & Basic Circuit Matrix" }],
+            2: [{ sub: "phy", title: "Day 2: Complex Node Analysis, Potentiometer, Meter Bridge & Instruments" }],
+            3: [{ sub: "phy", title: "Day 3: RC Circuits Transient Behavior, Thermal Properties & Full Module PYQs" }]
         }
-
-        // Render functions using standard DOM logic safely
-        function renderTimelineStructure() {
-            Object.keys(planDatabase).forEach(setKey => {
-                const currentSet = planDatabase[setKey];
-                const [containerId, dayArray] = currentSet.target;
-                const container = document.getElementById(containerId);
-                container.innerHTML = ''; // System flush
-
-                dayArray.forEach(dayNum => {
-                    const dayCard = document.createElement('div');
-                    dayCard.className = 'day-card';
-                    dayCard.setAttribute('data-day', dayNum);
-                    dayCard.id = `day-card-${dayNum}`;
-
-                    const dayHeader = document.createElement('div');
-                    dayHeader.className = 'day-header';
-                    dayHeader.innerHTML = `
-                        <div class="day-number">CYCLE ${String(dayNum).padStart(2, '0')}</div>
-                        <div class="day-status" id="status-text-${dayNum}">PENDING</div>
-                    `;
-                    dayCard.appendChild(dayHeader);
-
-                    const dayTasksContainer = document.createElement('div');
-                    dayTasksContainer.className = 'day-tasks';
-
-                    // Fetch active day tasks
-                    const tasksList = currentSet.tasks[dayNum];
-                    tasksList.forEach((task, index) => {
-                        const taskUid = `task-${dayNum}-${index}`;
-                        const taskClass = task.sub === 'phy' ? 'physics-task' : (task.sub === 'chem' ? 'chemistry-task' : 'math-task');
-                        
-                        const taskItem = document.createElement('div');
-                        taskItem.className = `task-item ${taskClass}`;
-                        taskItem.onclick = (e) => toggleTaskWrapper(e, taskUid);
-
-                        taskItem.innerHTML = `
-                            <div class="checkbox-container">
-                                <input type="checkbox" id="${taskUid}" class="task-checkbox" data-day="${dayNum}" onchange="evaluateSystemChange()">
-                                <div class="custom-checkmark"></div>
-                            </div>
-                            <div class="task-text-group">
-                                <span class="task-tag">${task.sub || 'System'}</span>
-                                <span class="task-title">${task.title}</span>
-                            </div>
-                        `;
-                        dayTasksContainer.appendChild(taskItem);
-                    });
-
-                    dayCard.appendChild(dayTasksContainer);
-                    container.appendChild(dayCard);
-                });
-            });
+    },
+    set2: {
+        target: ["set-2-timeline", [4, 5, 6]],
+        tasks: {
+            4: [{ sub: "chem", title: "Day 1: Alkanes Synthesis Mechanisms, Wurtz, Corey-House & Free Radical Halogenation" }],
+            5: [{ sub: "chem", title: "Day 2: Alkenes & Alkynes, Markovnikov/Anti-Markovnikov Addition, Ozonolysis Paths" }],
+            6: [{ sub: "chem", title: "Day 3: Aromatic Hydrocarbons, Benzene EAS Mechanism & Complete Synthesis Roadmap" }]
         }
-
-        // Handle structural card ticking on outer layout click
-        function toggleTaskWrapper(e, uid) {
-            if(e.target.tagName === 'INPUT') return;
-            const checkbox = document.getElementById(uid);
-            checkbox.checked = !checkbox.checked;
-            evaluateSystemChange();
+    },
+    set3: {
+        target: ["set-3-timeline", [7, 8, 9]],
+        tasks: {
+            7: [{ sub: "math", title: "Day 1: Parabola: Standard equations, parametric forms, tangents & normals" }],
+            8: [{ sub: "math", title: "Day 2: Ellipse: Focus-directrix parameters, auxiliary circles & chord properties" }],
+            9: [{ sub: "math", title: "Day 3: Hyperbola: Conjugate axis, Asymptotes & Combined Conic Interaction PYQs" }]
         }
-
-        // State verification & real-time computational updates
-        function evaluateSystemChange() {
-            calculateMetrics();
-            saveEngineState();
+    },
+    set4: {
+        target: ["set-4-timeline", [10, 11, 12]],
+        tasks: {
+            10: [{ sub: "phy", title: "Day 1: Coulomb's Law, Electric Field Intensity & Ring/Disc Integration Derivations" }],
+            11: [{ sub: "phy", title: "Day 2: Gauss Law Configurations, Electric Flux Evaluation & Conductor Shell Theorems" }],
+            12: [{ sub: "phy", title: "Day 3: Electrostatic Potential, Dipole Interactions, Shielding & Advanced Archive PYQs" }]
         }
+    },
+    set5: {
+        target: ["set-5-timeline", [13, 14, 15]],
+        tasks: {
+            13: [{ sub: "chem", title: "Day 1: Structural Isomerism & Conformational Analysis of Butane and Cyclohexane" }],
+            14: [{ sub: "chem", title: "Day 2: Geometrical Isomerism, E/Z Notation, CIP Priority Sequences & Properties" }],
+            15: [{ sub: "chem", title: "Day 3: Optical Isomerism, Chirality Matrix, Enantiomers, R/S Assignment & PYQ Crunch" }]
+        }
+    }
+};
 
-        function calculateMetrics() {
-            const allCheckboxes = document.querySelectorAll('.task-checkbox');
-            const totalTasks = allCheckboxes.length;
-            let completedTasksCount = 0;
+// Initialize Engine interface
+function initializePlanner() {
+    document.getElementById('hero-section').style.display = 'none';
+    const dashboard = document.getElementById('planner-dashboard');
+    dashboard.classList.add('active');
+    
+    // Build out layout from arrays
+    renderTimelineStructure();
+    loadEngineState();
+    calculateMetrics();
+}
 
-            // Tracking configuration storage map for tracking components
-            const daysMap = {};
-            document.querySelectorAll('.day-card').forEach(card => {
-                const dayNum = card.getAttribute('data-day');
-                daysMap[dayNum] = { total: 0, checked: 0 };
-            });
+// Render functions using standard DOM logic safely
+function renderTimelineStructure() {
+    Object.keys(planDatabase).forEach(setKey => {
+        const currentSet = planDatabase[setKey];
+        const [containerId, dayArray] = currentSet.target;
+        const container = document.getElementById(containerId);
+        container.innerHTML = ''; // System flush
 
-            allCheckboxes.forEach(cb => {
-                const dNum = cb.getAttribute('data-day');
-                daysMap[dNum].total++;
-                if (cb.checked) {
-                    completedTasksCount++;
-                    daysMap[dNum].checked++;
-                }
-            });
+        dayArray.forEach(dayNum => {
+            const dayCard = document.createElement('div');
+            dayCard.className = 'day-card';
+            dayCard.setAttribute('data-day', dayNum);
+            dayCard.id = `day-card-${dayNum}`;
 
-            // Evaluate configuration mapping to DOM layout states
-            let completedDaysCount = 0;
-            Object.keys(daysMap).forEach(dayNum => {
-                const card = document.getElementById(`day-card-${dayNum}`);
-                const statusText = document.getElementById(`status-text-${dayNum}`);
+            const dayHeader = document.createElement('div');
+            dayHeader.className = 'day-header';
+            dayHeader.innerHTML = `
+                <div class="day-number">CYCLE ${String(dayNum).padStart(2, '0')}</div>
+                <div class="day-status" id="status-text-${dayNum}">PENDING</div>
+            `;
+            dayCard.appendChild(dayHeader);
+
+            const dayTasksContainer = document.createElement('div');
+            dayTasksContainer.className = 'day-tasks';
+
+            // Fetch active day tasks
+            const tasksList = currentSet.tasks[dayNum];
+            tasksList.forEach((task, index) => {
+                const taskUid = `task-${dayNum}-${index}`;
+                const taskClass = task.sub === 'phy' ? 'physics-task' : (task.sub === 'chem' ? 'chemistry-task' : 'math-task');
                 
-                if (daysMap[dayNum].checked === daysMap[dayNum].total && daysMap[dayNum].total > 0) {
-                    card.classList.add('completed');
-                    statusText.innerText = "OPERATIONAL";
-                    completedDaysCount++;
-                } else {
-                    card.classList.remove('completed');
-                    statusText.innerText = daysMap[dayNum].checked > 0 ? "EXECUTING" : "PENDING";
-                }
+                const taskItem = document.createElement('div');
+                taskItem.className = `task-item ${taskClass}`;
+                taskItem.onclick = (e) => toggleTaskWrapper(e, taskUid);
+
+                taskItem.innerHTML = `
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="${taskUid}" class="task-checkbox" data-day="${dayNum}" onchange="evaluateSystemChange()">
+                        <div class="custom-checkmark"></div>
+                    </div>
+                    <div class="task-text-group">
+                        <span class="task-tag">${task.sub || 'System'}</span>
+                        <span class="task-title">${task.title}</span>
+                    </div>
+                `;
+                dayTasksContainer.appendChild(taskItem);
             });
 
-            // Render calculations into interface arrays
-            const completionPercentage = totalTasks > 0 ? Math.round((completedTasksCount / totalTasks) * 100) : 0;
-            
-            document.getElementById('metric-progress').innerText = `${completionPercentage}%`;
-            document.getElementById('metric-days').innerText = `${completedDaysCount}/14`;
-            document.getElementById('metric-tasks').innerText = `${completedTasksCount}/${totalTasks}`;
-        }
+            dayCard.appendChild(dayTasksContainer);
+            container.appendChild(dayCard);
+        });
+    });
+}
 
-        // Storage controllers utilizing native browser database allocations 
-        function saveEngineState() {
-            const stateObject = {};
-            document.querySelectorAll('.task-checkbox').forEach(cb => {
-                stateObject[cb.id] = cb.checked;
-            });
-            localStorage.setItem('overclocking_system_state', JSON.stringify(stateObject));
-        }
+// Handle structural card ticking on outer layout click
+function toggleTaskWrapper(e, uid) {
+    if(e.target.tagName === 'INPUT') return;
+    const checkbox = document.getElementById(uid);
+    checkbox.checked = !checkbox.checked;
+    evaluateSystemChange();
+}
 
-        function loadEngineState() {
-            const rawData = localStorage.getItem('overclocking_system_state');
-            if (!rawData) return;
-            try {
-                const stateObject = JSON.parse(rawData);
-                Object.keys(stateObject).forEach(uid => {
-                    const cb = document.getElementById(uid);
-                    if (cb) cb.checked = stateObject[uid];
-                });
-            } catch (e) {
-                console.error("Engine failure parsing tracking logs", e);
-            }
+// State verification & real-time computational updates
+function evaluateSystemChange() {
+    calculateMetrics();
+    saveEngineState();
+}
+
+function calculateMetrics() {
+    const allCheckboxes = document.querySelectorAll('.task-checkbox');
+    const totalTasks = allCheckboxes.length;
+    let completedTasksCount = 0;
+
+    // Tracking configuration storage map for tracking components
+    const daysMap = {};
+    document.querySelectorAll('.day-card').forEach(card => {
+        const dayNum = card.getAttribute('data-day');
+        daysMap[dayNum] = { total: 0, checked: 0 };
+    });
+
+    allCheckboxes.forEach(cb => {
+        const dNum = cb.getAttribute('data-day');
+        daysMap[dNum].total++;
+        if (cb.checked) {
+            completedTasksCount++;
+            daysMap[dNum].checked++;
         }
-    </script>
+    });
+
+    // Evaluate configuration mapping to DOM layout states
+    let completedDaysCount = 0;
+    Object.keys(daysMap).forEach(dayNum => {
+        const card = document.getElementById(`day-card-${dayNum}`);
+        const statusText = document.getElementById(`status-text-${dayNum}`);
+        
+        if (daysMap[dayNum].checked === daysMap[dayNum].total && daysMap[dayNum].total > 0) {
+            card.classList.add('completed');
+            statusText.innerText = "OPERATIONAL";
+            completedDaysCount++;
+        } else {
+            card.classList.remove('completed');
+            statusText.innerText = daysMap[dayNum].checked > 0 ? "EXECUTING" : "PENDING";
+        }
+    });
+
+    // Calculate completed blocks/chapters
+    let completedChaptersCount = 0;
+    Object.keys(planDatabase).forEach(setKey => {
+        const [_, dayArray] = planDatabase[setKey].target;
+        // Verify if all days belonging to this module are complete
+        const isChapterComplete = dayArray.every(dayNum => {
+            return daysMap[dayNum] && daysMap[dayNum].checked === daysMap[dayNum].total && daysMap[dayNum].total > 0;
+        });
+        if (isChapterComplete) {
+            completedChaptersCount++;
+        }
+    });
+
+    // Render calculations into interface blocks
+    const completionPercentage = totalTasks > 0 ? Math.round((completedTasksCount / totalTasks) * 100) : 0;
+    
+    document.getElementById('metric-progress').innerText = `${completionPercentage}%`;
+    document.getElementById('metric-days').innerText = `${completedDaysCount}/15`; 
+    
+    // FIXED: Properly populating completed blocks out of 5 instead of printing tasks/totalTasks
+    document.getElementById('metric-tasks').innerText = `${completedChaptersCount}/5`;
+}
+
+// Storage controllers utilizing native browser database allocations 
+function saveEngineState() {
+    const stateObject = {};
+    document.querySelectorAll('.task-checkbox').forEach(cb => {
+        stateObject[cb.id] = cb.checked;
+    });
+    localStorage.setItem('overclocking_system_state', JSON.stringify(stateObject));
+}
+
+function loadEngineState() {
+    const rawData = localStorage.getItem('overclocking_system_state');
+    if (!rawData) return;
+    try {
+        const stateObject = JSON.parse(rawData);
+        Object.keys(stateObject).forEach(uid => {
+            const cb = document.getElementById(uid);
+            if (cb) cb.checked = stateObject[uid];
+        });
+    } catch (e) {
+        console.error("Engine failure parsing tracking logs", e);
+    }
+}
+</script>
 </body>
 </html>
